@@ -54,6 +54,24 @@ public class ReflectionTest {
         }
     }
 
-
+    @Test
+    @DisplayName("test로 시작하는 메서드 실행")
+    void testMethodRun() throws Exception {
+        /**
+         * 모든 메서드를 순회하며 이름을 검사한다
+         * 이름이 "test"로 시작하면 해당 메서드를 실행한다
+         * 실행 결과를 로그로 출력한다
+         */
+        Car car = new Car("이건미니카", 7000000);
+        Method[] methods = car.getClass().getDeclaredMethods();
+        for(Method method : methods) {
+            if (method.getName().startsWith("test")) {
+                var result = method.invoke(car);
+                logger.debug("Method: " + method.getName() + " -> Result: " + result);
+            }
+        }
+//        Method: testGetName() -> Result: test : null
+//        Method: testGetPrice() -> Result: test : 0
+    }
 }
 
