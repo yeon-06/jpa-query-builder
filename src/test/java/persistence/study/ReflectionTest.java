@@ -146,12 +146,16 @@ public class ReflectionTest {
 
         // 여기에 코드 작성
         Constructor<?>[] constructors = carClass.getDeclaredConstructors();
-        for (Constructor constructor : constructors) {
-            if (constructor.getParameterTypes().length > 0) {
-                Car car = (Car) constructor.newInstance("이건포르쉐", 15000000);
+        String name = "이건포르쉐";
+        int price = 15000000;
 
-                assertEquals(car.getName(), "이건포르쉐");
-                assertEquals(car.getPrice(), 15000000);
+        for (Constructor constructor : constructors) {
+            List<Class> arr = List.of(constructor.getParameterTypes());
+            if (arr.contains(String.class) && arr.contains(int.class)) {
+                Car car = (Car) constructor.newInstance(name, price);
+
+                assertEquals(car.getName(), name);
+                assertEquals(car.getPrice(), price);
             }
         }
     }
