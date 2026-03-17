@@ -13,6 +13,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 public class ReflectionTest {
     private static final Logger logger = LoggerFactory.getLogger(ReflectionTest.class);
 
@@ -102,5 +105,27 @@ public class ReflectionTest {
         }
     }
 
+    @Test
+    @DisplayName("private 필드에 값 할당")
+    void privateFieldAccess() throws Exception {
+        /**
+         * Field 객체를 통해 특정 필드를 찾는다 - name, price
+         * setAccessible(true)로 접근 제어를 우회한다
+         * field.set()으로 값을 할당한다
+         * getter 메서드로 값이 정상 할당되었는지 검증한다
+         */
+        var car = new Car("이건미니카", 7000000);
+        var carClass = car.getClass();
+        Field nameField = carClass.getDeclaredField("name");
+        nameField.setAccessible(true);
+        nameField.set(car, "이건포르쉐");
+
+        Field priceField = carClass.getDeclaredField("price");
+        priceField.setAccessible(true);
+        priceField.set(car, 15000000);
+
+        assertEquals(car.getName(), "이건포르쉐");
+        assertEquals(car.getPrice(), 15000000);
+    }
 }
 
