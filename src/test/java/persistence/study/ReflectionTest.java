@@ -127,5 +127,34 @@ public class ReflectionTest {
         assertEquals(car.getName(), "이건포르쉐");
         assertEquals(car.getPrice(), 15000000);
     }
+
+    @Test
+    @DisplayName("인자를 가진 생성자의 인스턴스 생성")
+    void constructorWithArgs() throws Exception {
+
+        /**
+         * Car 클래스의 Car(String name, int price) 생성자를 Reflection으로 찾아서 인스턴스를 생성한다.
+         *
+         * 파라미터가 있는 생성자를 동적으로 호출하는 방법을 구현한다:
+         *
+         * 원하는 파라미터 타입의 생성자를 찾는다
+         * 생성자에 인자를 전달하여 인스턴스를 생성한다
+         * 생성된 인스턴스의 필드 값을 검증한다
+         * ReflectionTest 클래스에 다음 테스트 메서드를 추가합니다
+         */
+        Class<Car> carClass = Car.class;
+
+        // 여기에 코드 작성
+        Constructor<?>[] constructors = carClass.getDeclaredConstructors();
+        for (Constructor constructor : constructors) {
+            if (constructor.getParameterTypes().length > 0) {
+                Car car = (Car) constructor.newInstance("이건포르쉐", 15000000);
+
+                assertEquals(car.getName(), "이건포르쉐");
+                assertEquals(car.getPrice(), 15000000);
+            }
+        }
+    }
+
 }
 
