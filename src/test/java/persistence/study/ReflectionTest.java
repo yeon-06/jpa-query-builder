@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.lang.annotation.Annotation;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -73,5 +74,33 @@ public class ReflectionTest {
 //        Method: testGetName() -> Result: test : null
 //        Method: testGetPrice() -> Result: test : 0
     }
+
+    @Test
+    @DisplayName("@PrintView 애노테이션 메서드 실행")
+    void testAnnotationMethodRun() throws Exception {
+
+        /**
+         * @PrintView 어노테이션이 설정되어 있는 메서드를 자동으로 찾아서 실행한다.
+         *
+         * 어노테이션 기반의 조건부 실행 로직을 구현한다:
+         *
+         * 모든 메서드를 순회하며 어노테이션 존재 여부를 검사한다
+         * @PrintView가 붙어있으면 해당 메서드를 실행한다
+         * 메서드 이름이 아닌 어노테이션으로 실행 여부를 판단한다
+         * ReflectionTest 클래스에 다음 테스트 메서드를 추가합니다
+         */
+
+        // 여기에 코드 작성
+
+        Car car = new Car("이건미니카", 7000000);
+        Method[] methods = car.getClass().getDeclaredMethods();
+
+        for (Method method: methods) {
+            if (method.isAnnotationPresent(PrintView.class)) {
+                method.invoke(car);
+            }
+        }
+    }
+
 }
 
